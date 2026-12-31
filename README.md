@@ -1,6 +1,6 @@
 # Kakarot VR
 
-[Русский](README_RU.md) · [Download](https://github.com/HideScar/KakarotVR/releases) · [Report a bug](https://github.com/HideScar/KakarotVR/issues/new/choose)
+[Русский](README_RU.md) · [Download](https://github.com/HideScar/KakarotVR/releases) · [Report a bug](https://github.com/HideScar/KakarotVR/issues/new/choose) · [Illustrated controls guide](https://hidescar.github.io/KakarotVR/?lang=en)
 
 **Experience DRAGON BALL Z: KAKAROT from a first-person perspective with VR motion controllers.**
 
