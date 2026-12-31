@@ -169,31 +169,31 @@ function label(x,y,side){
 function cuff(x,y,deg,side){
  return g('translate('+x+' '+y+') rotate('+deg+')',path('M-16 -9H15V9H-16Z','#15386a')+path('M-12 -6H11V6H-12Z',handColor[side],'none'));
 }
-function cup(){
- return path('M-42 32L-39 16 -41 2Q-41 -5 -36 -5Q-32 -5 -31 2L-27 11 -16 18 2 17 20 9 26 1Q30 -2 32 2L30 10 21 21 5 31 -18 40 -27 47Z',skin)+
- path('M-26 20Q-11 30 5 22L24 15 33 4Q38 1 39 5L35 16 24 24 5 34 -20 40',skin)+
- path('M-12 30L8 27 26 21 36 13Q41 12 40 17L31 28 11 37 -9 42 -27 47',skin)+
- path('M-26 45L-4 40 16 34 31 26Q36 25 35 29L22 39 4 46 -20 52Z',skin)+
- path('M-35 32L-28 25 -17 34 4 32 -14 38 -26 38ZM-19 48L1 42 21 37 2 45 -16 50Z',shade,'none')+
- path('M-40 20L-35 12 -23 2Q-15 -1 -16 5L-24 15 -22 25 -31 32',skin)+
- path('M-34 20L-28 15 -25 17 -27 24 -34 29Z',light,'none')+
- path('M-14 25Q-8 22 -6 21M15 27L18 29M22 18L24 20M11 37L14 38','none','#964728',1.2);
+// The lower hand cups the orb from below. The upper hand is seen from
+// the opposite edge, so its thumb sits behind the fingers.
+function cupPose(detail=true){
+ const lower=path('M-42 45Q-38 35 -37 25L-25 16Q-12 21 -3 20L11 17 20 7Q23 3 26 6Q28 8 26 12L23 16 28 11Q32 8 34 12Q35 15 32 19L29 23Q36 18 37 23Q38 26 32 31L28 34Q33 33 32 37Q30 41 22 44L9 48Q-3 51 -17 49L-26 57Z',skin,ink,2.1)+
+ path('M-35 36Q-23 42 -9 43L9 43 23 39 29 37Q20 46 3 47L-18 46 -25 52Z',shade,'none')+
+ path('M23 16L15 25 3 28M29 23L19 32 6 35M28 34L19 39 8 41','none',ink,1.65)+
+ path('M-38 31Q-39 23 -34 17L-23 7Q-18 3 -14 6Q-12 10 -16 14L-22 20Q-11 20 -9 30',skin,ink,2)+
+ path('M-34 25Q-31 16 -18 9L-26 19 -29 25Z',light,'none')+
+ path('M-23 31Q-16 35 -10 34','none','#ac5031',1.45);
+ const upper=path('M44 -39L35 -28Q33 -18 28 -12L21 -6Q16 -3 14 -7Q13 -10 17 -16L18 -22 -7 -23 -19 -15 -25 -5Q-28 -1 -31 -4Q-33 -6 -31 -12L-33 -10Q-39 -8 -39 -14L-37 -21Q-42 -19 -42 -25L-38 -32Q-41 -35 -36 -39L-24 -46 -10 -49Q2 -52 17 -47L29 -55Z',skin,ink,2.1)+
+ path('M-29 -12L-22 -23 -9 -30 16 -32 24 -25 22 -17 17 -9 22 -10 29 -21 35 -32 41 -38 33 -46 15 -38 -11 -37 -27 -28Z',shade,'none')+
+ path('M-31 -12L-23 -23 -10 -30 0 -31M-37 -21L-28 -31 -13 -37 -3 -38M-38 -32L-27 -39 -13 -43','none',ink,1.65)+
+ path('M-9 -46L3 -48 14 -45 2 -44Z',light,'none')+
+ path('M18 -22Q21 -29 13 -32','none','#86412f',1.45);
+ return upper+energy(-1,0,17)+lower+(detail?cuff(-36,47,38,'R')+cuff(36,-46,40,'L'):'');
 }
-function cupPose(){
- return energy(0,0,17)+g('rotate(180)',cup())+cup()+cuff(-37,44,39,'R')+cuff(37,-44,39,'L');
-}
-function roundPose(){
- const half=path('M-52 -12L-40 -28 -23 -39 -9 -41Q-2 -41 0 -37V-32L-18 -29 -26 -20 -27 4 -14 18 -1 23V32L-23 32 -38 22 -51 14Z',skin)+
- path('M-47 -5L-32 -21 -24 -12 -27 5 -19 20 -30 16 -41 7 -47 9Z',shade,'none')+
- path('M-41 -15L-29 -31 -15 -40 -3 -42Q0 -42 0 -38V-33L-12 -30 -22 -21 -26 -12',skin)+
- path('M-36 -9L-24 -21 -11 -25 -3 -24Q0 -23 0 -19L-1 -15 -13 -14 -21 -7 -28 -1',skin)+
- path('M-35 -1L-23 -9 -11 -10 -2 -8Q0 -7 0 -2L-1 1 -12 0 -21 5 -29 9',skin)+
- path('M-32 8L-20 1 -10 1 -2 4Q0 5 0 10L-2 12 -13 11 -22 17 -30 19',skin)+
- path('M-39 9Q-25 25 -15 20L-4 17Q0 17 0 22L-1 26 -18 34 -35 29 -48 17',skin)+
- path('M-43 15L-29 24 -16 27 -3 23 -16 31 -34 28Z',shade,'none')+
- path('M-19 -34L-16 -31M-13 -23L-12 -18M-13 -8L-13 -3M-14 4L-13 9M-13 22L-11 27','none','#a85236',1.1)+
- path('M-30 -27L-16 -38 -6 -39 -16 -35ZM-26 -16L-13 -23 -6 -22 -15 -20Z',light,'none');
- return circle(0,0,43,'#beff631e')+energy(0,0,23,'#d7ff70')+half+g('scale(-1 1)',half)+cuff(-51,4,91,'R')+cuff(51,4,89,'L');
+function roundPose(detail){
+ // Top thumb and four curled digits. Each hand has a single silhouette.
+ const hand=path('M-56 -10Q-51 -12 -44 -22Q-37 -34 -27 -37L-15 -40Q-9 -41 -5 -38Q-2 -34 -8 -32L-18 -28 -24 -22 -14 -26 -4 -26Q1 -26 1 -21Q1 -17 -4 -16L-13 -15 -18 -11 -8 -13 -1 -11Q3 -9 1 -5Q0 -2 -5 -2L-13 -1 -19 3 -10 2 -3 5Q1 8 -2 12Q-3 14 -9 13L-14 13 -20 15 -14 16 -8 18Q-4 21 -7 25Q-10 29 -16 28L-28 29Q-38 28 -45 18L-54 15Z',skin,ink,2)+
+ path('M-52 -7L-42 -17Q-44 -1 -37 11L-28 22 -15 24 -9 24Q-12 27 -26 27Q-37 27 -45 16L-53 13Z',shade,'none')+
+ path('M-24 -22Q-32 -17 -34 -12M-18 -11Q-26 -8 -30 -3M-19 3Q-24 5 -27 9M-20 15L-25 17','none',ink,1.85)+
+ path('M-40 -20Q-34 -32 -17 -36L-26 -31Z M-28 -16L-15 -23 -6 -23 -15 -21Z',light,'none')+
+ path('M-15 -25L-14 -21M-12 -12L-11 -7M-13 3L-13 7','none','#ae5336',1.25);
+ return circle(0,0,43,'#beff631e')+energy(0,-2,32,'#d7ff70')+
+ g('translate(-2 0)',hand)+g('translate(2 0) scale(-1 1)',hand)+(detail?cuff(-55,4,91,'R')+cuff(55,4,89,'L'):'');
 }
 function stackedPose(){
  const open=path('M-14 24L-21 7 -25 -14Q-23 -22 -18 -14L-13 -6 -18 -26Q-18 -34 -12 -30L-6 -10 -7 -35Q-5 -43 1 -37L3 -11 6 -33Q10 -38 14 -32L12 -7 22 -19Q31 -24 29 -15L19 3 12 12 10 24Z',skin)+
@@ -202,9 +202,11 @@ function stackedPose(){
  return g('translate(13 -6) rotate(12)',cuff(-1,30,-5,'L')+open)+g('translate(-6 0) rotate(25)',cuff(-6,31,20,'R')+g('scale(-1 1)',open));
 }
 function beamHand(){
- return path('M-12 12L-16 0 -12 -11Q-9 -16 -5 -11L-3 -35Q-1 -40 3 -36L3 -12 6 -33Q9 -37 12 -32L10 -6 13 -2 9 8 6 13Z',skin)+
- path('M-12 11L-15 0 -9 6 3 8 10 2 6 12Z',shade,'none')+
- path('M-13 -6Q-10 -10 -8 -7L-8 -2M-8 -8Q-6 -14 -3 -9L-3 -2M1 -30L2 -33M8 -29L9 -31M-5 1L-4 6M2 -4L2 4','none','#904630',1.2);
+ // Back of the right hand, thumb on the viewer's left.
+ return path('M-9 12L-11 6Q-17 1 -15 -7L-13 -12Q-11 -15 -9 -12L-9 -30Q-9 -34 -6 -34Q-3 -34 -3 -30L-2 -16 -2 -34Q-2 -38 1 -38Q4 -38 4 -34L5 -13Q8 -16 11 -11Q16 -11 15 -5L14 0 9 10 8 13Z',skin,ink,1.65)+
+ path('M-13 -6L-10 1 -5 5 4 5 12 -3 11 1 7 11 -8 11 -10 5Z',shade,'none')+
+ path('M-9 -12L-9 -6M5 -13L5 -6M11 -11L10 -5','none',ink,1.45)+
+ path('M-6 -30V-28M1 -34V-32M-7 -3L-4 3M1 -4L2 2','none',light,1.8);
 }
 function held(x,y,side,guard){
  const mirror=side==='R'?1:-1;
@@ -214,15 +216,15 @@ function held(x,y,side,guard){
  return g('translate('+x+' '+y+') scale('+mirror+' 1) rotate('+(guard?-16:33)+')',(guard?'':handle)+grip+(guard?path('M-9 2L-4 4 5 3 10 -2','none','#88432f',1):thumb));
 }
 const poses={
- kame:[[87,130,91,178],[211,164,133,132],[0,0],[68,185],[148,122]],
+ kame:[[78,147,95,178],[208,165,129,131],[0,0],[68,185],[148,122]],
  galick:[[155,130,219,76],[259,118,237,70],[0,0],[201,80],[267,53]],
  masenko:[[108,97,159,47],[252,97,201,47],[42,-42],[129,43],[231,43]],
  beam:[[107,135,145,85],[242,156,244,206],[33,155],[119,67],[266,206]],
  spirit:[[112,61,126,6],[248,61,234,6],[-20,20],[102,2],[258,2]],
  flash:[[82,107,31,105],[278,107,329,105],[-88,88],[36,82],[324,82]],
  bang:[[149,158,218,108],[253,153,242,202],[12,166],[245,94],[264,204]],
- burning:[[112,159,152,145],[248,159,208,145],[30,-30],[131,126],[229,126]],
- grenade:[[108,155,157,132],[252,155,203,132],[90,-90],[126,119],[234,119]],
+ burning:[[110,161,159,146],[250,161,201,146],[30,-30],[131,126],[229,126]],
+ grenade:[[105,152,153,134],[255,152,207,134],[90,-90],[126,119],[234,119]],
  wave:[[96,74,60,24],[264,74,300,24],[-40,40],[32,28],[328,28]],
  finish:[[112,61,126,6],[248,61,234,6],[-20,20],[102,2],[258,2]],
  energy:[[111,154,103,187],[249,154,257,187],[0,0],[76,185],[284,185]],
@@ -237,46 +239,43 @@ function fighter(id,showLabels=true){
  function hands(x,y,side,angle){
    const m=side==='R'?1:-1;
    if(id==='energy'||id==='guard')return held(x,y,side,id==='guard');
-   if(id==='beam'&&side==='R')return g('translate(150 77) rotate(33)',beamHand());
+   if(id==='beam'&&side==='R')return g('translate(150 77) rotate(36)',beamHand());
    if(id==='beam'||id==='bang'&&side==='L'||id==='aim')return fist(x,y,side,1,angle);
    if(['burning','grenade','kame','galick'].includes(id))return '';
-   if(id==='spirit'||id==='finish')return g('translate('+x+' '+y+') scale('+(.52*m)+' .52) translate(32 -42)',cup());
    return palm(x,y,angle,m,id==='flash'?.56:.73);
  }
  let fx='';
- if(id==='kame')fx=g('translate(112 155) scale(.54)',cupPose());
+ if(id==='kame')fx=g('translate(112 155) scale(.54)',cupPose(false));
  if(id==='galick')fx=g('translate(237 53) scale(.74)',stackedPose());
- if(id==='spirit'||id==='finish')fx=energy(180,-34,29,id==='finish'?'#ffcd68':'#80e5ff');
- if(id==='beam')fx=energy(173,48,5,'#e1a3ff');
+ if(id==='spirit'||id==='finish')fx=energy(180,-18,33,id==='finish'?'#ffcd68':'#80e5ff');
+ if(id==='beam')fx=energy(171,48,4,'#e1a3ff');
  if(id==='energy')fx=['M69 188Q53 157 91 158','M291 188Q307 157 269 158'].map((d,i)=>path(d,'none',i?handColor.L:handColor.R,2.4).replace('/>',i?' marker-end="@arrow@"/>':' marker-end="@blue@"/>')).join('');
  if(id==='aim'&&showLabels)fx=path('M112 48C38 115 322 115 248 48','none',ink,5.4)+path('M112 48C38 115 322 115 248 48','none','#7ee1ff',2.8).replace('/>',' marker-start="@blue@" marker-end="@blue@"/>')+circle(294,38,14,'none','#ffc168',2)+path('M294 18V29M294 47V58M274 38H285M303 38H314','none','#ffc168',2);
  if(id==='wave')fx='<ellipse cx="180" cy="143" rx="150" ry="113" fill="none" stroke="#82e6ff" stroke-width="2" stroke-dasharray="13 8" opacity=".3"/>';
 
  const hr=hands(...wr,'R',a[0]),hl=hands(...wl,'L',a[1]);
- if(id==='burning'||id==='grenade')fx=g('translate(180 132) scale(.51)',pairHands(id));
+ if(id==='burning'||id==='grenade')fx=g('translate(180 132) scale(.51)',pairHands(id,false));
  return torso()+back+head()+fl+hl+fr+hr+fx+(showLabels?label(...b,'R')+label(...c,'L'):'');
 }
-function pairHands(id){
- if(id==='grenade')return roundPose();
- const hand=path('M-51 37L-53 18Q-56 4 -51 -8L-43 -27Q-40 -32 -37 -27L-30 -39Q-26 -45 -23 -40L-18 -47Q-13 -53 -10 -46L-13 -38 -7 -44Q-1 -49 -1 -41L-12 -25 -25 -7Q-29 -2 -22 3L-11 13Q1 14 -1 21Q-4 26 -20 23L-33 28 -37 42Z',skin,ink,2)+
- path('M-51 36L-52 15 -47 -3 -46 15 -38 21 -20 18 -6 22 -21 22 -34 26 -38 40Z',shade,'none')+
- path('M-13 -38L-32 -12M-23 -40L-38 -15M-37 -27L-43 -13M-24 2Q-33 1 -37 11M-45 -8Q-37 -12 -28 -6M-42 -2L-36 0','none','#793b2d',1.8)+
- path('M-21 -23L-4 -41 -15 -25 -25 -13Z',light,'none');
- return hand+g('scale(-1 1)',hand)+path('M0 -34L23 -4 0 14 -23 -4Z','#ffd26113','#ffdd75',2);
+function pairHands(id,detail=true){
+ if(id==='grenade')return roundPose(detail);
+ const hand=path('M-51 26L-54 14Q-58 4 -54 -5L-47 -18Q-44 -22 -41 -19L-34 -31Q-31 -35 -27 -32L-22 -39Q-18 -44 -14 -40Q-12 -38 -15 -33L-10 -38Q-4 -43 -1 -39Q1 -36 -3 -32L-14 -18 -21 -7Q-24 -2 -18 2L-10 8 -4 9Q0 10 0 14Q0 18 -6 19L-16 19 -27 22 -33 32Z',skin,ink,2)+
+ path('M-51 -4Q-53 7 -46 15L-37 21 -22 17 -6 16 -15 18 -28 20 -34 29 -49 25 -52 12Z',shade,'none')+
+ path('M-41 -19L-47 -8M-27 -32L-38 -13M-15 -33L-30 -12M-21 -1Q-32 -5 -37 9M-43 -6Q-35 -11 -28 -7','none','#713e2d',1.8)+
+ path('M-20 -20L-5 -37 -15 -22 -23 -12Z M-30 4L-24 3 -14 12 -24 9Z',light,'none');
+ return hand+g('scale(-1 1)',hand)+(detail?cuff(-43,30,22,'R')+cuff(43,30,-22,'L'):'')+
+ path('M0 -29L19 -3 0 9 -19 -3Z','#ffd26113','#ffdd75',1.75);
 }
 function closeHands(id){
- const diamond=id==='burning';
- const cuffs=diamond?path('M-59 32L-32 40 -37 54 -63 46Z',handColor.R)+path('M59 32L32 40 37 54 63 46Z',handColor.L):
- '';
  return svg(backdrop()+g('translate(-51 27) scale(.78)',fighter(id,false))+
  path('M125 131L195 107','none','#afc6df',1.5).replace('/>',' stroke-dasharray="3 5"/>')+
- g('translate(259 111)',circle(0,0,78,'#0e2036','#5b799b',1.5)+circle(0,0,73,'none','#294666')+cuffs+pairHands(id)+label(-46,-52,'R')+label(46,-52,'L')),360,220);
+ g('translate(259 111)',circle(0,0,78,'#0e2036','#5b799b',1.5)+circle(0,0,73,'none','#294666')+pairHands(id)+label(-46,-52,'R')+label(46,-52,'L')),360,220);
 }
 function alternate(id){
  const shot=id==='blast';
  const trails=path('M137 126L83 97M124 140L63 115M122 156L72 139','none','#0d1728',6)+
  path('M137 126L83 97M124 140L63 115M122 156L72 139','none',handColor.R,1.8);
- const forward=shot?palm(85,145,-16,-1,1.22)+energy(68,93,22):fist(79,115,'R',2,-12);
+ const forward=shot?palm(85,145,-16,1,1.18)+energy(61,74,18):fist(79,115,'R',2,-12);
  const first=torso()+bone([221,112],[249,157],true,'L')+bone([249,157],[203,148],false,'L')+fist(203,148,'L',1.03,-19)+head()+
  bone([139,112],[144,145],true,'R')+bone([144,145],shot?[85,145]:[82,118],false,'R')+trails+forward+
  path('M112 170Q66 182 46 149','none',handColor.R,3.8).replace('/>',' marker-end="@blue@"/>');
@@ -298,7 +297,7 @@ function front(id){
  if(id==='burning'||id==='grenade')return closeHands(id);
  if(id==='melee'||id==='blast')return alternate(id);
  const raised=['spirit','finish','wave'].includes(id);
- const t=id==='wave'?'translate(40 56) scale(.78)':raised?'translate(45 61) scale(.75)':'translate(7 5) scale(.96)';
+ const t=raised?'translate(40 56) scale(.78)':'translate(7 5) scale(.96)';
  return svg(backdrop()+g(t,fighter(id)),360,220);
 }
 function fieldArt(id){
@@ -315,7 +314,7 @@ function fieldArt(id){
 function banner(){
  return svg(path('M8 192L286 23 215 87 420 24 113 209 165 150Z','#ff97361a','none')+
  path('M12 149L101 97M38 141L75 119M242 191L419 83M300 167L397 106','none','#dc92455c',1.6)+
- g('translate(135 62) scale(.73)',fighter('spirit',false))+g('translate(-48 0) scale(1.02)',fighter('kame',false)),420,220);
+ g('translate(132 52) scale(.78)',fighter('spirit',false))+g('translate(-48 0) scale(1.02)',fighter('kame',false)),420,220);
 }
 function genericController(side,trigger,gripOn,x=160,y=105,scale=1){
  const ctrl=side==='L'?'#ffb365':'#79caff';
