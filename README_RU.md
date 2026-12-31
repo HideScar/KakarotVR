@@ -1,6 +1,6 @@
 # Kakarot VR
 
-[English](README.md) · [Скачать](https://github.com/HideScar/KakarotVR/releases) · [Сообщить об ошибке](https://github.com/HideScar/KakarotVR/issues/new/choose)
+[English](README.md) · [Скачать](https://github.com/HideScar/KakarotVR/releases) · [Сообщить об ошибке](https://github.com/HideScar/KakarotVR/issues/new/choose) · [Интерактивное руководство](https://hidescar.github.io/KakarotVR/?lang=ru)
 
 **Окунитесь в мир DRAGON BALL Z: KAKAROT от первого лица с управлением через VR-контроллеры.**
 
