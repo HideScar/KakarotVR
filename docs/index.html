@@ -126,6 +126,7 @@ function aimDiagram(){return svg(grid()+'<g transform="translate(74 12) scale(.9
 function diagram(id){if(poses[id])return front(id);if(['search','sprint','roll','fieldshot','charged'].includes(id))return controllerDiagram(id);if(id==='aim')return aimDiagram();return vehicles(id);}
 function gripIcon(){return svg(genericController('L',false,true,45,46,.60),90,75)}
 let lang='en';try{lang=localStorage.getItem('kvr-guide-lang')||(/^ru/i.test(navigator.language)?'ru':'en');}catch(e){if(/^ru/i.test(navigator.language))lang='ru';}
+const requestedLang=new URLSearchParams(location.search).get('lang');if(copy[requestedLang])lang=requestedLang;
 if(!copy[lang])lang='en';
 const routes=['world','combat','attacks','vehicles'];
 let section=routes.includes(location.hash.slice(1))?location.hash.slice(1):'attacks',query='';
@@ -153,7 +154,7 @@ function render(){
 function changeSection(r,focus=false){if(!routes.includes(r))return;section=r;query='';history.replaceState(null,'','#'+r);render();if(focus)$('tab-'+r).focus();}
 $('tabs').addEventListener('click',e=>{let b=e.target.closest('[data-section]');if(b)changeSection(b.dataset.section,true)});
 $('tabs').addEventListener('keydown',e=>{let i=routes.indexOf(section),n;if(e.key==='ArrowRight')n=(i+1)%4;else if(e.key==='ArrowLeft')n=(i+3)%4;else if(e.key==='Home')n=0;else if(e.key==='End')n=3;else return;e.preventDefault();changeSection(routes[n],true);});
-['en','ru'].forEach(l=>$(l).addEventListener('click',()=>{lang=l;try{localStorage.setItem('kvr-guide-lang',lang)}catch(e){}render();}));
+['en','ru'].forEach(l=>$(l).addEventListener('click',()=>{lang=l;try{localStorage.setItem('kvr-guide-lang',lang)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);render();}));
 window.addEventListener('hashchange',()=>{if(routes.includes(location.hash.slice(1)))changeSection(location.hash.slice(1));});
 render();
 </script>
